@@ -6,6 +6,8 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { FiMail, FiLock, FiEye, FiEyeOff } from "react-icons/fi";
 
+import GoogleSignInButton from "../components/auth/GoogleSignInButton";
+
 import { FcGoogle } from "react-icons/fc";
 
 import { FaDiscord } from "react-icons/fa6";
@@ -271,17 +273,18 @@ function Login() {
                 </div>
 
                 <div className="space-y-2.5">
-                  <button
-                    type="button"
-                    onClick={handleGoogleSignIn}
+                  <GoogleSignInButton
                     disabled={submitting}
+                    onSuccess={() => navigate(from, { replace: true })}
+                    onError={(msg) => setErrorMessage(msg)}
+                    onFallback={handleGoogleSignIn}
+                    label={
+                      submitting
+                        ? "Redirecting to Google..."
+                        : "Continue with Google"
+                    }
                     className="flex w-full items-center justify-center gap-3 rounded-xl border border-[#5E6979] bg-white/90 py-2.5 font-semibold text-gray-900 disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    <FcGoogle className="h-5 w-5" />
-                    {submitting
-                      ? "Redirecting to Google..."
-                      : "Continue with Google"}
-                  </button>
+                  />
 
                   <button
                     type="button"
